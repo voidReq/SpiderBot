@@ -92,10 +92,10 @@ public:
 
 	void MoveForward()
 	{
-		if (lastDir == LEFT || lastDir == Right){
+		if (lastDir == LEFT || lastDir == RIGHT){
 			Reset();
-			lastDir == FWD;
-			lastStep == TRIPOD2;
+			lastDir = FWD;
+			lastStep = TRIPOD2;
 		}
 
 		if ((lastStep == TRIPOD2 && (lastDir == LEFT || lastDir == FWD)) || (lastStep == TRIPOD1 && (lastDir == LEFT || lastDir == BACK))){
@@ -126,14 +126,14 @@ public:
 	{
 
 
-		if (lastDir == LEFT || lastDir == Right){
+		if (lastDir == LEFT || lastDir == RIGHT){
 			Reset();
-			lastDir == FWD;
-			lastStep == TRIPOD2;
+			lastDir = FWD;
+			lastStep = TRIPOD2;
 		}
 
 
-		if ((lastStep == TRIPOD1 (lastDir == LEFT || lastDir == FWD)) || (lastStep == TRIPOD2 && (lastDir == LEFT || lastDir == BACK))){
+		if ((lastStep == TRIPOD1 && (lastDir == LEFT || lastDir == FWD)) || (lastStep == TRIPOD2 && (lastDir == LEFT || lastDir == BACK))){
 			MoveTripod(TRIPOD1, SpiderLeg::Knee, Knee_Up_Base, Knee_Up_Base, Knee_Up_Base);
 			WaitReady();
 			MoveTripod(TRIPOD1, SpiderLeg::Hip, HipF_Base - 20, HipM_Base - 20, HipB_Base - 20);
@@ -142,6 +142,7 @@ public:
 			MoveTripod(TRIPOD1, SpiderLeg::Knee, Knee_Down_Base, Knee_Down_Base, Knee_Down_Base);
 			WaitReady();
 			lastStep = TRIPOD1;
+			
 		}else{
 			MoveTripod(TRIPOD2, SpiderLeg::Knee, Knee_Up_Base, Knee_Up_Base, Knee_Up_Base);
 			WaitReady();
@@ -162,7 +163,7 @@ public:
 		if ((lastStep == TRIPOD2 && (lastDir == FWD || lastDir == RIGHT)) || (lastStep == TRIPOD1 && (lastDir == BACK || lastDir == LEFT))){
 			MoveTripod(TRIPOD1, SpiderLeg::Knee, Knee_Up_Base, Knee_Up_Base, Knee_Up_Base);
 			WaitReady();
-			MoveTripod(TRIPOD1, SpiderLeg::Hip, HipF_Base + 20, HipM_Base - 20, HipB_Base + 20);
+			MoveTripod(TRIPOD1, SpiderLeg::Hip, HipF_Base - 20, HipM_Base + 20, HipB_Base - 20);
 			MoveTripod(TRIPOD2, SpiderLeg::Hip, HipF_Base - 20, HipM_Base + 20, HipB_Base - 20);
 			WaitReady();
 			MoveTripod(TRIPOD1, SpiderLeg::Knee, Knee_Down_Base, Knee_Down_Base, Knee_Down_Base);
@@ -171,7 +172,7 @@ public:
 		}else{
 			MoveTripod(TRIPOD2, SpiderLeg::Knee, Knee_Up_Base, Knee_Up_Base, Knee_Up_Base);
 			WaitReady();
-			MoveTripod(TRIPOD1, SpiderLeg::Hip, HipF_Base - 20, HipM_Base + 20, HipB_Base - 20);
+			MoveTripod(TRIPOD1, SpiderLeg::Hip, HipF_Base + 20, HipM_Base - 20, HipB_Base + 20);
 			MoveTripod(TRIPOD2, SpiderLeg::Hip, HipF_Base + 20, HipM_Base - 20, HipB_Base + 20);
 			WaitReady();
 			MoveTripod(TRIPOD2, SpiderLeg::Knee, Knee_Down_Base, Knee_Down_Base, Knee_Down_Base);
@@ -186,7 +187,7 @@ public:
 		if ((lastStep == TRIPOD2 && (lastDir == BACK || lastDir == LEFT)) || (lastStep == TRIPOD1 && (lastDir == FWD || lastDir == RIGHT))){
 			MoveTripod(TRIPOD1, SpiderLeg::Knee, Knee_Up_Base, Knee_Up_Base, Knee_Up_Base);
 			WaitReady();
-			MoveTripod(TRIPOD1, SpiderLeg::Hip, HipF_Base - 20, HipM_Base + 20, HipB_Base - 20);
+			MoveTripod(TRIPOD1, SpiderLeg::Hip, HipF_Base + 20, HipM_Base - 20, HipB_Base + 20);
 			MoveTripod(TRIPOD2, SpiderLeg::Hip, HipF_Base + 20, HipM_Base - 20, HipB_Base + 20);
 			WaitReady();
 			MoveTripod(TRIPOD1, SpiderLeg::Knee, Knee_Down_Base, Knee_Down_Base, Knee_Down_Base);
@@ -195,7 +196,7 @@ public:
 		}else{
 			MoveTripod(TRIPOD2, SpiderLeg::Knee, Knee_Up_Base, Knee_Up_Base, Knee_Up_Base);
 			WaitReady();
-			MoveTripod(TRIPOD1, SpiderLeg::Hip, HipF_Base + 20, HipM_Base - 20, HipB_Base + 20);
+			MoveTripod(TRIPOD1, SpiderLeg::Hip, HipF_Base - 20, HipM_Base + 20, HipB_Base - 20);
 			MoveTripod(TRIPOD2, SpiderLeg::Hip, HipF_Base - 20, HipM_Base + 20, HipB_Base - 20);
 			WaitReady();
 			MoveTripod(TRIPOD2, SpiderLeg::Knee, Knee_Down_Base, Knee_Down_Base, Knee_Down_Base);

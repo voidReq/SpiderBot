@@ -7,11 +7,7 @@
 !/DE10_NANO_SPIDER.qsf
 !/DE10_NANO_SPIDER.v
 !/soc_system.qsys
-!/stp1.stp
 !/ip/
-!/V_METER/
-!/cpp/
 !/output_files/
 /output_files/*
 !/output_files/soc_system.rbf
-_svn/

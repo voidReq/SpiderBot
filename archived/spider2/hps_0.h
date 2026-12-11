@@ -321,16 +321,5 @@
 #define SYSID_QSYS_ID 0
 #define SYSID_QSYS_TIMESTAMP 1444995724
 
-/*
- * Macros for device 'adc_0', class 'altera_up_avalon_adc'
- * The macros are prefixed with 'ADC_0_'.
- * The prefix is the slave descriptor.
- */
-#define ADC_0_COMPONENT_TYPE altera_up_avalon_adc
-#define ADC_0_COMPONENT_NAME adc_0
-#define ADC_0_BASE 0x180
-#define ADC_0_SPAN 32
-#define ADC_0_END 0x19f
-
 
 #endif /* _ALTERA_HPS_0_H_ */

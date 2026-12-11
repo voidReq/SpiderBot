@@ -117,3 +117,16 @@ uint32_t MMap::Motor_Reg32_Read(uint32_t motorId, uint32_t regOffset) {
 	uint32_t* ptr = getMotorStart(motorId) + regOffset;
 	return *ptr;
 }
+
+bool MMap::Reg32_Write(uint32_t offset, uint32_t value) { // fns to rw to any address, not just servos
+	if (m_virtual_base == MAP_FAILED)
+		return false;
+	*(uint32_t*)((char*)m_virtual_base + START_OFFSET + offset) = value;
+	return true;
+}
+
+uint32_t MMap::Reg32_Read(uint32_t offset) {
+	if (m_virtual_base == MAP_FAILED)
+		return 0;
+	return *(uint32_t*)((char*)m_virtual_base + START_OFFSET + offset);
+}

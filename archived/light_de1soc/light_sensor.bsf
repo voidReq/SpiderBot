@@ -1,0 +1,35 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 16 16 208 96)
+	(text "light_sensor" (rect 5 0 61 12)(font "Arial" ))
+	(text "inst" (rect 8 64 20 76)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clock" (rect 0 0 22 12)(font "Arial" ))
+		(text "clock" (rect 21 27 43 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32)(line_width 1))
+	)
+	(port
+		(pt 192 32)
+		(bidir)
+		(text "LDR" (rect 0 0 21 12)(font "Arial" ))
+		(text "LDR" (rect 150 27 171 39)(font "Arial" ))
+		(line (pt 192 32)(pt 176 32)(line_width 1))
+	)
+	(port
+		(pt 192 48)
+		(output)
+		(text "value[11..0]" (rect 0 0 48 12)(font "Arial" ))
+		(text "value[11..0]" (rect 123 43 171 55)(font "Arial" ))
+		(line (pt 192 48)(pt 176 48)(line_width 3))
+	)
+	(drawing
+		(rectangle (rect 16 16 176 64)(line_width 1))
+	)
+)

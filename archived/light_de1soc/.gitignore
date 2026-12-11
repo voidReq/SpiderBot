@@ -1,0 +1,12 @@
+db/
+incremental_db/
+output_files/
+soc_system/
+.qsys_edit/
+hps_isw_handoff/
+hps_sdram_p0_*
+*.qws
+*.sopcinfo
+c5_pin_model_dump.txt
+cr_ie_info.json
+*.qdf

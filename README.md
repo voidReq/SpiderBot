@@ -2,11 +2,11 @@
 
 C++ code for controlling the Terasic Spider hexapod (DE10-Nano SoC) for EECE2160, Fall 2026.
 
-| Folder     | Contents                             | Status         |
-|------------|--------------------------------------|----------------|
-| `lab7/`    | Servo control and single-leg motion  | ✅ Done        |
-| `lab8/`    | TBD                                  | 🚧 Coming soon |
-| `project/` | Sensor project                       | 🚧 Coming soon |
+| Folder      | Contents                                                        |
+|-------------|-----------------------------------------------------------------|
+| `spider/`   | Final project C++: walking driven by the photoresistor          |
+| `fpga/`     | Final project FPGA (Quartus): servo PWMs + ADC for the photoresistor |
+| `archived/` | Earlier labs (`lab6`–`lab8`), old spider code, and photoresistor experiments |
 
 ---
 
@@ -14,14 +14,14 @@ C++ code for controlling the Terasic Spider hexapod (DE10-Nano SoC) for EECE2160
 
 The spider has 6 legs with 3 servos each (hip, knee, ankle), for 18 RC servos total. The PWM generators already live in the FPGA, so this lab drives them from C++ on the ARM side through memory-mapped registers.
 
-### Part 1 – `Motor` class (`lab7/part1-motor/`)
+### Part 1 – `Motor` class (`archived/lab7/lab7_1/`)
 
 Completes the `Motor` class and tests one servo at a time. The servo starts at 0° and the push buttons step it:
 
 - **KEY0** → −15°
 - **KEY1** → +15°
 
-### Part 2 – `SpiderLeg` class (`lab7/part2-spiderleg/`)
+### Part 2 – `SpiderLeg` class (`archived/lab7/lab7_2/`)
 
 Adds a `SpiderLeg` class that holds the three `Motor` objects for one leg and runs a coordinated sequence of movements.
 
@@ -60,7 +60,7 @@ A new angle is only written once the servo's ready bit is 1, so a servo never ge
 
 ```bash
 # ssh into the DE10-Nano first
-cd lab7/part1-motor      # or lab7/part2-spiderleg
+cd archived/lab7/lab7_1  # or archived/lab7/lab7_2
 make
 ./spider                 # executable name is set in the Makefile
 ```
@@ -85,10 +85,16 @@ make
 
 ## Lab 8
 
-_Coming soon._
+Code is in `archived/lab8/`.
 
 ---
 
-## Sensor Project
+## Sensor Project – Photoresistor
 
-_Coming soon._
+The spider reads a photoresistor through the DE10-Nano's on-board ADC (LTC2308), memory-mapped at `ADC_0_BASE` (0x180) next to the servo PWMs.
+
+**Wiring (Arduino header):** 3.3V → photoresistor → A0 → 10 kΩ → GND. The reading is 0–4095 (about 1 per mV); brighter = bigger.
+
+**FPGA:** copy `fpga/output_files/soc_system.rbf` to `output_files/soc_system.rbf` on the microSD card's boot partition (keep a backup of the old one), then reboot. To rebuild it, run `make` in `fpga/` (or open `DE10_NANO_SPIDER.qpf` in Quartus; the ADC is in `soc_system.qsys`).
+
+**C++:** copy `spider/` to the board, then `make && ./spider`.
