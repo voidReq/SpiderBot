@@ -65,6 +65,9 @@ public:
 	bool isMapped();
 	bool Motor_Reg32_Write(uint32_t motorId, uint32_t regOffset, uint32_t value);
 	uint32_t Motor_Reg32_Read(uint32_t motorId, uint32_t regOffset);
+	// Read/write the 32-bit register at a byte offset from hps_0.h (e.g. ADC_0_BASE)
+	bool Reg32_Write(uint32_t offset, uint32_t value);
+	uint32_t Reg32_Read(uint32_t offset);
 };
 
 #endif /* MMAP_H_ */

@@ -13,11 +13,15 @@ int main(int argc, char *argv[])
 	cout << "Spider Standup" << endl;	
 	Spider.Standup();
 
+	MMap adc;
+	adc.Reg32_Write(ADC_0_BASE + 4, 1);	// ADC keeps converting on its own
+
 	cout << "Waiting for Command..." << endl;
 	bool done = false;
 	while (!done)
 	{
 		char cmd_chr;
+		cout << "Light: " << (adc.Reg32_Read(ADC_0_BASE) & 0xFFF) << endl;	// A0, 0-4095, brighter = bigger
 		cout << "Enter Next Command: ";
 		cin >> cmd_chr;
 		
